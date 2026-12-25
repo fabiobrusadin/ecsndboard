@@ -1,0 +1,87 @@
+:root {
+  color-scheme: dark;
+  --bg: #15131c;
+  --surface: #24222d;
+  --surface-hi: #302e3b;
+  --ink: #f5f3f9;
+  --muted: #bbb8c7;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+::selection { background: var(--ink); color: var(--bg); }
+body {
+  height: 100dvh; display: flex; flex-direction: column; overflow: hidden;
+  background: var(--bg); color: var(--ink);
+  font: 500 17px/1.45 "Figtree Variable", system-ui, sans-serif;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) max(12px, env(safe-area-inset-bottom)) env(safe-area-inset-left);
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+}
+button {
+  font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer;
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+main { flex: 1; min-height: 0; }
+
+/* Il bottone */
+#home { position: relative; height: 100%; container-type: size; }
+#aura { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+#big {
+  --color: #f56074;
+  position: absolute; inset: 0; margin: auto; width: min(58cqw, 56cqh, 440px); aspect-ratio: 1;
+  border-radius: 50%; background: var(--color); color: var(--bg); display: grid; place-items: center;
+  transition: background-color 250ms, filter 200ms, scale 250ms var(--ease);
+}
+#big svg { grid-area: 1 / 1; opacity: 0; scale: 0.5; transition: opacity 250ms var(--ease), scale 250ms var(--ease); }
+#big .stop { width: 20%; fill: currentColor; }
+#big .spin { width: 34%; fill: none; stroke: var(--ink); stroke-width: 2.4; stroke-linecap: round; }
+#big .retry { width: 32%; fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+#big[data-state="playing"] .stop, #big[data-state="error"] .retry { opacity: 1; scale: 1; }
+/* Attese sotto i 150 ms: nessun cambiamento visibile. */
+#big[data-state="loading"] { background: color-mix(in oklab, var(--color) 38%, var(--bg)); scale: 1; cursor: progress; transition-delay: 150ms; }
+#big[data-state="loading"] .spin { opacity: 1; scale: 1; transition-delay: 150ms; }
+.spin { animation: spin 0.9s linear infinite; }
+@keyframes spin { to { rotate: 1turn; } }
+#big[data-state="error"] { background: var(--surface); }
+#big:active:not([aria-disabled="true"]) { scale: 0.95; }
+@media (hover: hover) { #big:hover:not([aria-disabled="true"]) { filter: brightness(1.06); } }
+
+/* I suoni sbloccati */
+#found { height: 100%; overflow-y: auto; overscroll-behavior: contain; padding: 28px 16px 20px; scrollbar-color: var(--surface-hi) transparent; }
+#found > * { max-width: 640px; margin-inline: auto; }
+h2 { font-size: 30px; line-height: 1.1; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 16px; padding-inline: 6px; }
+#list { list-style: none; padding: 0; display: grid; gap: 8px; }
+#list button {
+  position: relative; overflow: hidden; width: 100%; min-height: 64px; padding: 10px 16px 10px 12px; border-radius: 18px;
+  background: var(--surface); display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 12px; align-items: center; text-align: left;
+}
+#list button:focus-visible { outline-offset: -3px; }
+#list button:active { background: var(--surface-hi); }
+@media (hover: hover) { #list button:hover { background: var(--surface-hi); } }
+#list button::before {
+  content: ""; position: absolute; inset: 0; background: var(--color); opacity: 0.32;
+  transform-origin: left; transform: scaleX(var(--progress, 0));
+}
+#list button > * { position: relative; }
+.dot { width: 40px; height: 40px; border-radius: 50%; background: var(--color); color: var(--bg); display: grid; place-items: center; }
+.dot svg { width: 20px; height: 20px; fill: currentColor; }
+.dot .spin { fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; }
+.name { font-size: 18px; font-weight: 600; line-height: 1.25; overflow-wrap: anywhere; }
+.rarity { font-size: 15px; color: var(--muted); }
+[aria-pressed="true"] .rarity { color: var(--ink); }
+#rest, #offline { color: var(--muted); font-size: 16px; padding: 16px 6px 0; }
+#offline { padding-top: 4px; }
+
+/* Navigazione */
+nav { flex: none; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; max-width: 480px; margin-inline: auto; padding: 8px 16px 0; }
+nav button {
+  min-height: 60px; border-radius: 20px; display: flex; align-items: center; justify-content: center; gap: 10px;
+  color: var(--muted); font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums;
+}
+nav button[aria-current] { background: var(--surface-hi); color: var(--ink); }
+nav svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (orientation: landscape) and (max-height: 500px) { nav button { min-height: 44px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before { transition: none !important; } #big { scale: 1 !important; } .spin { animation-duration: 2.4s; } }

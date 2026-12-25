@@ -1,0 +1,55 @@
+# I suoni dell'app. Copia i file audio (mp3, m4a o wav) nella cartella suoni/
+# e aggiungi una voce per ciascuno in fondo a questo file.
+
+# Il suono che parte alla PRIMA pressione dopo ogni apertura dell'app.
+# Scrivi il nome di un file elencato sotto. Dalla seconda pressione si va a caso.
+# Per avere anche la prima a caso, cancella la riga.
+primo: topina-1.mp3
+
+# Rarità: cinque livelli, da 1 (il più comune) a 5 (il più raro).
+# "peso" è quanto spesso esce OGNI suono di quel livello:
+# un suono con peso 4 esce il doppio di uno con peso 2.
+# I pesi non devono sommare a 100 (qui lo fanno, quindi si leggono come percentuali).
+rarita:
+  1: { nome: Comune,     peso: 6.5, colore: "#3fc9a0" }
+  2: { nome: Non comune, peso: 4,   colore: "#4f9bea" }
+  3: { nome: Raro,       peso: 2.5, colore: "#a98bf5" }
+  4: { nome: Molto raro, peso: 1.2, colore: "#f4b63f" }
+  5: { nome: Rarissimo,  peso: 0.7, colore: "#f56074" }
+
+# Proprietà di un suono:
+#   file     obbligatorio  nome del file dentro suoni/ (nell'app diventa anonimo)
+#   nome     obbligatorio  come appare nell'elenco una volta sbloccato
+#   rarita   obbligatorio  un numero da 1 (comune) a 5 (rarissimo)
+#   peso     facoltativo   sostituisce il peso del livello, solo per questo suono
+#   volume   facoltativo   da 0 a 2, normale 1
+#   attivo   facoltativo   false lo toglie dall'app senza cancellarlo
+#
+# Lo sblocco sul telefono è legato al nome del file: rinominarlo lo fa ritrovare da capo.
+suoni:
+  - { file: topina-1.mp3,          nome: Topina,                rarita: 1 }
+  - { file: poco-furbo.mp3,        nome: Poco furbo,            rarita: 1 }
+  - { file: morto.mp3,             nome: Morto,                 rarita: 1 }
+  - { file: sei-la-vedova.mp3,     nome: Sei la vedova,         rarita: 1 }
+  - { file: antigelo.mp3,          nome: Antigelo,              rarita: 1 }
+  - { file: la-mia-topina.mp3,     nome: La mia topina,         rarita: 1 }
+  - { file: o-cazzo.mp3,           nome: O cazzo,               rarita: 1 }
+  - { file: lacrime.mp3,           nome: Lacrime,               rarita: 1 }
+  - { file: verita.mp3,            nome: Verità,                rarita: 2 }
+  - { file: veleno.mp3,            nome: Veleno,                rarita: 2 }
+  - { file: cosa-facciamo.mp3,     nome: Cosa facciamo,         rarita: 2 }
+  - { file: mi-dissocio.mp3,       nome: Mi dissocio,           rarita: 2 }
+  - { file: non-riposo.mp3,        nome: Non riposo,            rarita: 2 }
+  - { file: bel-problema.mp3,      nome: Bel problema,          rarita: 2 }
+  - { file: me-ne-vado.mp3,        nome: Me ne vado,            rarita: 2 }
+  - { file: evvai-fantastico.mp3,  nome: "Evvai, fantastico",   rarita: 3 }
+  - { file: fame.mp3,              nome: Fame,                  rarita: 3 }
+  - { file: ma-guarda-te.mp3,      nome: Ma guarda te,          rarita: 3 }
+  - { file: troppo-tardi.mp3,      nome: Troppo tardi,          rarita: 3 }
+  - { file: carogna.mp3,           nome: Carogna,               rarita: 3 }
+  - { file: perso.mp3,             nome: Perso,                 rarita: 3 }
+  - { file: toccami.mp3,           nome: Toccami,               rarita: 4 }
+  - { file: caricabatterie.mp3,    nome: Caricabatterie,        rarita: 4 }
+  - { file: possiamo.mp3,          nome: Possiamo,              rarita: 4 }
+  - { file: cucina.mp3,            nome: Cucina,                rarita: 5 }
+  - { file: poetessa.mp3,          nome: Poetessa,              rarita: 5 }
